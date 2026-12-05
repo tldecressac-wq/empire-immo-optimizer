@@ -1,4 +1,5 @@
 import express from "express";
+const app = express();
 if (process.env.RENDER === "true") {
   const username = process.env.APP_USERNAME;
   const password = process.env.APP_PASSWORD;
@@ -6,7 +7,6 @@ if (process.env.RENDER === "true") {
   if (!username || !password) {
     throw new Error("Identifiants manquants");
   }
-const app = express();
   app.use((req, res, next) => {
     const expected = "Basic " + Buffer.from(
       username + ":" + password
