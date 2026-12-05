@@ -6,7 +6,7 @@ if (process.env.RENDER === "true") {
   if (!username || !password) {
     throw new Error("Identifiants manquants");
   }
-
+const app = express();
   app.use((req, res, next) => {
     const expected = "Basic " + Buffer.from(
       username + ":" + password
@@ -28,7 +28,7 @@ if (process.env.RENDER === "true") {
 }
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-const app = express();
+
 const PORT = process.env.PORT || 3001;
 
 const API_KEY = process.env.EMPIRE_IMMO_API_KEY;
@@ -39,6 +39,7 @@ const CACHE_DURATION = 4 * 60 * 60 * 1000;
 let cache = null;
 let lastUpdate = 0;
 let pending = null;
+
 
 app.get("/api/status", (req, res) => {
   res.json({
